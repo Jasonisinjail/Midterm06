@@ -1,0 +1,58 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="EMPTADD.aspx.cs" Inherits="Midterm06.EMPTADD" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
+
+    <asp:FormView ID="FormView1" runat="server" DataKeyNames="EmployeeID,TerritoryID" DataSourceID="SqlDataSource1" DefaultMode="Insert">
+        <EditItemTemplate>
+            EmployeeID:
+            <asp:Label ID="EmployeeIDLabel1" runat="server" Text='<%# Eval("EmployeeID") %>' />
+            <br />
+            TerritoryID:
+            <asp:Label ID="TerritoryIDLabel1" runat="server" Text='<%# Eval("TerritoryID") %>' />
+            <br />
+            <asp:LinkButton ID="UpdateButton" runat="server" CausesValidation="True" CommandName="Update" Text="更新" />
+            &nbsp;<asp:LinkButton ID="UpdateCancelButton" runat="server" CausesValidation="False" CommandName="Cancel" Text="取消" />
+        </EditItemTemplate>
+        <InsertItemTemplate>
+            EmployeeID:
+            <br />
+            <asp:DropDownList ID="DropDownList3" runat="server" DataSourceID="SqlDataSource3" DataTextField="EmployeeID" DataValueField="EmployeeID" SelectedValue='<%# Bind("EmployeeID") %>'>
+            </asp:DropDownList>
+            <br />
+            TerritoryID:
+            <br />
+            <asp:DropDownList ID="DropDownList4" runat="server" DataSourceID="SqlDataSource2" DataTextField="TerritoryID" DataValueField="TerritoryID" SelectedValue='<%# Bind("TerritoryID") %>'>
+            </asp:DropDownList>
+            <br />
+            <asp:LinkButton ID="InsertButton" runat="server" CausesValidation="True" CommandName="Insert" Text="插入" />
+&nbsp;<asp:LinkButton ID="InsertCancelButton" runat="server" CausesValidation="False" CommandName="Cancel" Text="取消" />
+        </InsertItemTemplate>
+        <ItemTemplate>
+            EmployeeID:
+            <asp:DropDownList ID="DropDownList2" runat="server" DataSourceID="SqlDataSource3" DataTextField="EmployeeID" DataValueField="EmployeeID" SelectedValue='<%# Eval("EmployeeID") %>'>
+            </asp:DropDownList>
+            <br />
+            TerritoryID:
+            <asp:DropDownList ID="DropDownList1" runat="server" DataSourceID="SqlDataSource2" DataTextField="TerritoryID" DataValueField="TerritoryID" SelectedValue='<%# Eval("TerritoryID") %>'>
+            </asp:DropDownList>
+            <br />
+            <asp:LinkButton ID="DeleteButton" runat="server" CausesValidation="False" CommandName="Delete" Text="刪除" />
+            &nbsp;<asp:LinkButton ID="NewButton" runat="server" CausesValidation="False" CommandName="New" Text="新增" />
+        </ItemTemplate>
+    </asp:FormView>
+    <asp:SqlDataSource ID="SqlDataSource2" runat="server" ConnectionString="<%$ ConnectionStrings:NorthwindConnectionString %>" SelectCommand="SELECT TerritoryID FROM Territories GROUP BY TerritoryID ORDER BY TerritoryID DESC;"></asp:SqlDataSource>
+    <asp:SqlDataSource ID="SqlDataSource3" runat="server" ConnectionString="<%$ ConnectionStrings:NorthwindConnectionString %>" SelectCommand="SELECT EmployeeID 
+FROM Employees 
+GROUP BY EmployeeID 
+ORDER BY EmployeeID ASC;"></asp:SqlDataSource>
+    <asp:SqlDataSource ID="SqlDataSource1" runat="server" ConnectionString="<%$ ConnectionStrings:NorthwindConnectionString %>" DeleteCommand="DELETE FROM [EmployeeTerritories] WHERE [EmployeeID] = @EmployeeID AND [TerritoryID] = @TerritoryID" InsertCommand="INSERT INTO [EmployeeTerritories] ([EmployeeID], [TerritoryID]) VALUES (@EmployeeID, @TerritoryID)" SelectCommand="SELECT [EmployeeID], [TerritoryID] FROM [EmployeeTerritories]">
+        <DeleteParameters>
+            <asp:Parameter Name="EmployeeID" Type="Int32" />
+            <asp:Parameter Name="TerritoryID" Type="String" />
+        </DeleteParameters>
+        <InsertParameters>
+            <asp:Parameter Name="EmployeeID" Type="Int32" />
+            <asp:Parameter Name="TerritoryID" Type="String" />
+        </InsertParameters>
+    </asp:SqlDataSource>
+
+</asp:Content>
